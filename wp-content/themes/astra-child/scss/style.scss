@@ -1,0 +1,31 @@
+/*
+Répartition de ton CSS actuel
+Voici précisément où je placerais chaque section.
+Fichier	Contenu actuel
+_tokens.scss	:root : couleurs, espacements, fonts, dimensions, boutons
+_layout.scss	Global layout primitives : containers et sections
+_typography.scss	Body, titres H1 à H6
+_components.scss	Buttons, Cards, Images
+_grids.scss	Grids, Section headings, Eyebrow
+_responsive.scss	Media queries générales et adaptations mobiles
+_accessibility.scss	Reduced motion
+_pages.scss	Homepage, Hero et ses adaptations responsive
+
+Quelques précisions sur les choix
+- Tokens : toutes les variables CSS personnalisées restent dans :root. On ne les convertit pas en variables Sass $variable, car elles doivent rester disponibles dans le navigateur.
+- Layout : les sélecteurs .wp-block-spectra-container.site-container, .content-container, .site-article et .section restent ensemble.
+- Components : boutons, cartes et images sont des composants réutilisables.
+- Grids : les grilles et les titres de section sont des éléments de composition.
+- Pages : tout ce qui concerne spécifiquement .page-home et .hero-* va ici.
+Une remarque : tes sélecteurs Spectra sont mélangés aux règles de layout et responsive. Je ne les déplacerais pas encore dans _integrations.scss. Nous pourrons créer ce fichier plus tard, quand nous ferons une vraie passe de nettoyage des intégrations Astra/Spectra.
+*/
+
+@use 'tokens';
+@use 'mixins';
+@use 'layout';
+@use 'typography';
+@use 'components';
+@use 'grids';
+@use 'responsive';
+@use 'accessibility';
+@use 'pages';

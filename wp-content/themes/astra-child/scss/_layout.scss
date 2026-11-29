@@ -1,0 +1,63 @@
+// _layout.scss
+
+/*
+Section 2 — Global layout primitives
+- .site-container
+- .content-container
+- .site-article
+- .section
+- .section--narrow
+*/
+
+@use 'mixins';
+
+/* =========================================================
+   2. Global layout primitives
+   ========================================================= */
+.site-container {
+    width: min(
+        calc(100% - 2 * var(--site-gutter-desktop)),
+        var(--site-container)
+    );
+    margin-inline: auto;
+
+    @include mixins.mobile {
+      width: min(
+          calc(100% - 2 * var(--site-gutter-mobile)),
+          var(--site-container)
+      );
+    }
+
+    @include mixins.tablet-down {
+      width: min(
+          calc(100% - 2 * var(--site-gutter-tablet)),
+          var(--site-container)
+      );
+    }
+}
+
+.content-container {
+    width: min(100%, var(--site-content));
+    margin-inline: auto;
+}
+
+.site-article {
+    width: min(100%, var(--site-article));
+    margin-inline: auto;
+}
+
+.section {
+    padding-block: var(--space-xl);
+
+    &--narrow{
+      padding-block: var(--space-lg);
+    }
+
+  @include mixins.tablet-down {
+    padding-block: 72px;
+  }
+
+  @include mixins.mobile {
+    padding-block: 56px;
+  }
+}

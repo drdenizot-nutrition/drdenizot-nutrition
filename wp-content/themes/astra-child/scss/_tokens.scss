@@ -1,0 +1,67 @@
+// _tokens.scss
+
+/*
+Section 1 — lignes 1 à 42 environ
+
+:root { ... }
+*/
+
+/* =========================================================
+   1. Design tokens
+   ========================================================= */
+
+:root {
+    /* Layout */
+    --site-container: 1240px; /* 1240px */
+    --site-content: 960px; /* 960px */
+    --site-article: 780px;
+
+    --site-gutter-desktop: 32px;
+    --site-gutter-tablet: 24px;
+    --site-gutter-mobile: 20px;
+
+    /* Spacing */
+    --space-xs: 8px;
+    --space-sm: 16px;
+    --space-md: 24px;
+    --space-lg: 40px;
+    --space-xl: 64px;
+    --space-2xl: 96px;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Typography */
+    --font-body: "IBM Plex Sans", sans-serif;
+    --font-heading: "EB Garamond", serif;
+
+    /* Colors */
+    --color-text: #566476;
+    --color-heading: #2F3C4C;
+    --color-primary: #2F3C4C;
+    --color-accent: #FD8549;
+    --color-white: #FFFFFF;
+
+    /* Surfaces */
+    --color-background: #FFFFFF;
+    --color-surface: #F7F8F9;
+
+    /* Buttons */
+    --button-padding-y: 14px;
+    --button-padding-x: 24px;
+    --button-radius: var(--radius-md);
+
+    --button-font-size: 16px;
+    --button-font-weight: 600;
+
+      /* Transitions */
+    --transition-fast: 180ms ease;
+
+    /* Shadows */
+    --shadow-card-hover: 0 12px 32px rgba(47, 60, 76, 0.08);
+
+    /* Borders */
+    --border-subtle: 1px solid rgba(47, 60, 76, 0.12);
+}

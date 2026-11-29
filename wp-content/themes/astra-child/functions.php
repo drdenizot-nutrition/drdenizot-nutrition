@@ -11,11 +11,14 @@ defined( 'ABSPATH' ) || exit;
  * Enqueue child theme stylesheet.
  */
 function drdenizot_enqueue_child_styles() {
+    $css_path = get_stylesheet_directory() . '/assets/css/style.css';
+    $css_uri  = get_stylesheet_directory_uri() . '/assets/css/style.css';
+
     wp_enqueue_style(
         'drdenizot-astra-child',
-        get_stylesheet_uri(),
+        $css_uri,
         array( 'astra-theme-css' ),
-        wp_get_theme()->get( 'Version' )
+        file_exists( $css_path ) ? filemtime( $css_path ) : wp_get_theme()->get( 'Version' )
     );
 }
 add_action( 'wp_enqueue_scripts', 'drdenizot_enqueue_child_styles' );

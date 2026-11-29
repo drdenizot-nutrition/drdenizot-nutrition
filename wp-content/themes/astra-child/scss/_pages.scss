@@ -1,0 +1,98 @@
+// _pages.scss
+
+/*
+Homepage — toutes les règles restantes
+- .page-home
+- .hero-section
+- .hero-layout
+- .hero-content
+- .hero-media
+- Media queries du Hero
+*/
+
+@use 'mixins';
+
+/* =========================================
+   HOMEPAGE — MAIN WRAPPER
+   ========================================= */
+
+.page-home {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 0;
+}
+
+/* ==============================
+   PAGE SECTIONS
+   ============================== */
+
+.hero-section {
+  padding-block: clamp(48px, 7vw, 88px);
+
+  @include mixins.mobile {
+    padding-block: var(--space-xl);
+  }
+}
+
+/* ==============================
+   HERO LAYOUT
+   ============================== */
+
+.hero-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: clamp(24px, 4vw, 56px); /* clamp(32px, 5vw, 64px) */
+
+  @include mixins.mobile {
+        grid-template-columns: 1fr;
+        gap: var(--space-lg);
+  }
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+
+    h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 4vw, 3.75rem);
+        line-height: 1.12;
+    }
+
+    p {
+        margin: 0;
+    }
+
+  @include mixins.mobile {
+    h1 {
+        font-size: clamp(2.25rem, 8vw, 3rem);
+    }
+  }
+}
+
+.hero-media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+
+    figure.wp-block-image {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+.hero-corp {
+    aspect-ratio: 4 / 3;
+}
