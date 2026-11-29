@@ -18,6 +18,20 @@ Section 2 — Global layout primitives
         var(--site-container)
     );
     margin-inline: auto;
+
+  @include tablet-down {
+    width: min(
+        calc(100% - 2 * var(--site-gutter-tablet)),
+        var(--site-container)
+    );
+  }
+
+  @include mobile {
+    width: min(
+        calc(100% - 2 * var(--site-gutter-mobile)),
+        var(--site-container)
+    );
+  }
 }
 
 .wp-block-spectra-container.content-container {
@@ -32,6 +46,14 @@ Section 2 — Global layout primitives
 
 .wp-block-spectra-container.section {
     padding-block: var(--space-xl);
+
+  @include tablet-down {
+    padding-block: 72px;
+  }
+
+  @include mobile {
+    padding-block: 56px;
+  }
 }
 
 .wp-block-spectra-container.section--narrow {

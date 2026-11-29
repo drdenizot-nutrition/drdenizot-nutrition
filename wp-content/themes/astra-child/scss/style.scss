@@ -21,6 +21,7 @@ Une remarque : tes sélecteurs Spectra sont mélangés aux règles de layout et 
 */
 
 @use 'tokens';
+@use 'mixins';
 @use 'layout';
 @use 'typography';
 @use 'components';

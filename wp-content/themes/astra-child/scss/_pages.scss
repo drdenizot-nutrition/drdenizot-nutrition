@@ -27,11 +27,7 @@ Homepage — toutes les règles restantes
    ============================== */
 
 .hero-section {
-    padding-block: var(--space-2xl);
-}
-
-.hero-section {
-    padding-block: clamp(48px, 7vw, 88px);
+  padding-block: clamp(48px, 7vw, 88px);
 }
 
 /* ==============================
