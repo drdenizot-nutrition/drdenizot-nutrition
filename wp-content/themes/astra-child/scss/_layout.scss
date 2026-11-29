@@ -9,54 +9,55 @@ Section 2 — Global layout primitives
 - .section--narrow
 */
 
+@use 'mixins';
+
 /* =========================================================
    2. Global layout primitives
    ========================================================= */
-.wp-block-spectra-container.site-container {
+.site-container {
     width: min(
         calc(100% - 2 * var(--site-gutter-desktop)),
         var(--site-container)
     );
     margin-inline: auto;
 
-  @include tablet-down {
-    width: min(
-        calc(100% - 2 * var(--site-gutter-tablet)),
-        var(--site-container)
-    );
-  }
+    @include mixins.mobile {
+      width: min(
+          calc(100% - 2 * var(--site-gutter-mobile)),
+          var(--site-container)
+      );
+    }
 
-  @include mobile {
-    width: min(
-        calc(100% - 2 * var(--site-gutter-mobile)),
-        var(--site-container)
-    );
-  }
+    @include mixins.tablet-down {
+      width: min(
+          calc(100% - 2 * var(--site-gutter-tablet)),
+          var(--site-container)
+      );
+    }
 }
 
-.wp-block-spectra-container.content-container {
+.content-container {
     width: min(100%, var(--site-content));
     margin-inline: auto;
 }
 
-.wp-block-spectra-container.site-article {
+.site-article {
     width: min(100%, var(--site-article));
     margin-inline: auto;
 }
 
-.wp-block-spectra-container.section {
+.section {
     padding-block: var(--space-xl);
 
-  @include tablet-down {
+    &--narrow{
+      padding-block: var(--space-lg);
+    }
+
+  @include mixins.tablet-down {
     padding-block: 72px;
   }
 
-  @include mobile {
+  @include mixins.mobile {
     padding-block: 56px;
   }
 }
-
-.wp-block-spectra-container.section--narrow {
-    padding-block: var(--space-lg);
-}
-
