@@ -1,0 +1,205 @@
+// _components.scss
+
+
+/*
+Sections 4, 5 et 6
+- Buttons
+- Cards
+- Feature-card typography
+- Images
+*/
+
+
+/* =========================================================
+   4. Buttons
+   ========================================================= */
+.button-primary,
+.button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    min-height: 48px;
+    padding: var(--button-padding-y) var(--button-padding-x);
+
+    border: 1px solid transparent;
+    border-radius: var(--button-radius);
+
+    font-family: var(--font-body);
+    font-size: var(--button-font-size);
+    font-weight: var(--button-font-weight);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.button-primary {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.button-primary:hover {
+    background-color: var(--color-accent);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.button-secondary {
+    background-color: transparent;
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.button-secondary:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.button-primary:focus-visible,
+.button-secondary:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   5. Cards
+   ========================================================= */
+.feature-card,
+.article-card {
+    border: 1px solid rgba(47, 60, 76, 0.12);
+    border-radius: var(--radius-md);
+    background-color: var(--color-background);
+}
+
+.feature-card {
+    height: 100%;
+    padding: 32px;
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(47, 60, 76, 0.2);
+    box-shadow: 0 12px 32px rgba(47, 60, 76, 0.08);
+}
+
+.article-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    transition:
+        transform 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.article-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(47, 60, 76, 0.2);
+    box-shadow: 0 12px 32px rgba(47, 60, 76, 0.08);
+}
+
+.article-card__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 28px;
+}
+
+.article-card__category {
+    margin-bottom: 12px;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+.article-card__title {
+    margin: 0;
+}
+
+.article-card__link {
+    margin-top: auto;
+    padding-top: 24px;
+
+    font-weight: 600;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.article-card__link:hover {
+    color: var(--color-accent);
+}
+
+/* Feature-card typography */
+.feature-card__number {
+    margin-bottom: 20px;
+
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-accent);
+}
+
+.feature-card__title {
+    margin-bottom: 12px;
+    font-family: var(--font-heading);
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--color-heading);
+}
+
+.feature-card__text {
+    margin: 0;
+    color: var(--color-text);
+}
+
+/* =========================================================
+   6. Images
+   ========================================================= */
+.article-card__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+.article-card__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-rounded {
+    overflow: hidden;
+    border-radius: var(--radius-md);
+}
+

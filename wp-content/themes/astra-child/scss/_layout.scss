@@ -1,0 +1,40 @@
+// _layout.scss
+
+/*
+Section 2 — Global layout primitives
+- .site-container
+- .content-container
+- .site-article
+- .section
+- .section--narrow
+*/
+
+/* =========================================================
+   2. Global layout primitives
+   ========================================================= */
+.wp-block-spectra-container.site-container {
+    width: min(
+        calc(100% - 2 * var(--site-gutter-desktop)),
+        var(--site-container)
+    );
+    margin-inline: auto;
+}
+
+.wp-block-spectra-container.content-container {
+    width: min(100%, var(--site-content));
+    margin-inline: auto;
+}
+
+.wp-block-spectra-container.site-article {
+    width: min(100%, var(--site-article));
+    margin-inline: auto;
+}
+
+.wp-block-spectra-container.section {
+    padding-block: var(--space-xl);
+}
+
+.wp-block-spectra-container.section--narrow {
+    padding-block: var(--space-lg);
+}
+

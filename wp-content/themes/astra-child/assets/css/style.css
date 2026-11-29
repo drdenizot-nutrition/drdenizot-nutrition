@@ -1,4 +1,30 @@
 @charset "UTF-8";
+/*
+Répartition de ton CSS actuel
+Voici précisément où je placerais chaque section.
+Fichier	Contenu actuel
+_tokens.scss	:root : couleurs, espacements, fonts, dimensions, boutons
+_layout.scss	Global layout primitives : containers et sections
+_typography.scss	Body, titres H1 à H6
+_components.scss	Buttons, Cards, Images
+_grids.scss	Grids, Section headings, Eyebrow
+_responsive.scss	Media queries générales et adaptations mobiles
+_accessibility.scss	Reduced motion
+_pages.scss	Homepage, Hero et ses adaptations responsive
+
+Quelques précisions sur les choix
+- Tokens : toutes les variables CSS personnalisées restent dans :root. On ne les convertit pas en variables Sass $variable, car elles doivent rester disponibles dans le navigateur.
+- Layout : les sélecteurs .wp-block-spectra-container.site-container, .content-container, .site-article et .section restent ensemble.
+- Components : boutons, cartes et images sont des composants réutilisables.
+- Grids : les grilles et les titres de section sont des éléments de composition.
+- Pages : tout ce qui concerne spécifiquement .page-home et .hero-* va ici.
+Une remarque : tes sélecteurs Spectra sont mélangés aux règles de layout et responsive. Je ne les déplacerais pas encore dans _integrations.scss. Nous pourrons créer ce fichier plus tard, quand nous ferons une vraie passe de nettoyage des intégrations Astra/Spectra.
+*/
+/*
+Section 1 — lignes 1 à 42 environ
+
+:root { ... }
+*/
 /* =========================================================
    1. Design tokens
    ========================================================= */
@@ -41,6 +67,14 @@
   --button-font-weight: 600;
 }
 
+/*
+Section 2 — Global layout primitives
+- .site-container
+- .content-container
+- .site-article
+- .section
+- .section--narrow
+*/
 /* =========================================================
    2. Global layout primitives
    ========================================================= */
@@ -67,6 +101,12 @@
   padding-block: var(--space-lg);
 }
 
+/*
+Section 3 — Typography
+- body
+- h1, h2, h3, h4, h5, h6
+- règles individuelles des titres
+*/
 /* =========================================================
    3. Typography
    ========================================================= */
@@ -116,6 +156,13 @@ h6 {
   font-size: 1.125rem;
 }
 
+/*
+Sections 4, 5 et 6
+- Buttons
+- Cards
+- Feature-card typography
+- Images
+*/
 /* =========================================================
    4. Buttons
    ========================================================= */
@@ -291,6 +338,14 @@ h6 {
   border-radius: var(--radius-md);
 }
 
+/*
+Sections Grids et Section headings
+- .content-grid
+- .feature-grid
+- .article-grid
+- .section-heading
+- .eyebrow
+*/
 /* =========================================================
    Grids
    ========================================================= */
@@ -341,6 +396,12 @@ h6 {
   margin-top: var(--space-sm);
 }
 
+/*
+Section 7 — Responsive
+- Media queries générales
+- Adaptations mobiles des cartes
+- Adaptations des grilles
+*/
 /* =========================================================
    7. Responsive
    ========================================================= */
@@ -395,9 +456,23 @@ h6 {
     grid-template-columns: 1fr;
   }
 }
+/*
+Section 8 — Accessibility
+
+- prefers-reduced-motion
+*/
 /* =========================================================
    8. Accessibility / reduced motion
    ========================================================= */
+/*
+Homepage — toutes les règles restantes
+- .page-home
+- .hero-section
+- .hero-layout
+- .hero-content
+- .hero-media
+- Media queries du Hero
+*/
 /* =========================================
    HOMEPAGE — MAIN WRAPPER
    ========================================= */
