@@ -54,8 +54,17 @@ Homepage — toutes les règles restantes
   }
 
   @include mixins.mobile {
-        grid-template-columns: 1fr;
-        gap: var(--space-lg);
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+
+        &.hero-content{
+            gap: var(--space-md);
+
+            h1{
+                font-size: clamp(2.25rem, 8vw, 2.75rem);
+                line-height: 1.12;
+            }
+        }
   }
 }
 
@@ -76,9 +85,12 @@ Homepage — toutes les règles restantes
     }
 
   @include mixins.mobile {
-    h1 {
-        font-size: clamp(2.25rem, 8vw, 3rem);
-    }
+        gap: var(--space-md);
+
+        h1{
+            font-size: clamp(2.25rem, 8vw, 2.75rem);
+            line-height: 1.12;
+        }
   }
 }
 
@@ -99,6 +111,11 @@ Homepage — toutes les règles restantes
         height: 100%;
         object-fit: cover;
     }
+
+  @include mixins.mobile {
+        width: 100%;
+        aspect-ratio: 4/3;
+  }
 }
 
 .hero-corp {
