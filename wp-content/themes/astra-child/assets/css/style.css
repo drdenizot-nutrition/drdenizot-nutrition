@@ -84,27 +84,27 @@ Section 2 — Global layout primitives
 /* =========================================================
    2. Global layout primitives
    ========================================================= */
-.site-container {
+.wp-block-spectra-container.site-container:not(.alignful) {
   width: min(100% - 2 * var(--site-gutter-desktop), var(--site-container));
   margin-inline: auto;
 }
 @media (max-width: 767px) {
-  .site-container {
+  .wp-block-spectra-container.site-container:not(.alignful) {
     width: min(100% - 2 * var(--site-gutter-mobile), var(--site-container));
   }
 }
 @media (max-width: 1199px) {
-  .site-container {
+  .wp-block-spectra-container.site-container:not(.alignful) {
     width: min(100% - 2 * var(--site-gutter-tablet), var(--site-container));
   }
 }
 
-.content-container {
+.wp-block-spectra-container.content-container:not(.alignful) {
   width: min(100%, var(--site-content));
   margin-inline: auto;
 }
 
-.site-article {
+.wp-block-spectra-container.site-article:not(.alignful) {
   width: min(100%, var(--site-article));
   margin-inline: auto;
 }
