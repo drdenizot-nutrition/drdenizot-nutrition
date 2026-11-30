@@ -497,14 +497,18 @@ Homepage — toutes les règles restantes
 /* ==============================
    HERO LAYOUT
    ============================== */
-.hero-layout {
+.wp-block-spectra-container.hero-layout {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
-  gap: clamp(24px, 4vw, 56px); /* clamp(32px, 5vw, 64px) */
+  gap: clamp(24px, 4vw, 56px);
+  padding: 0;
+}
+.wp-block-spectra-container.hero-content, .wp-block-spectra-container.hero-media {
+  padding: 0;
 }
 @media (max-width: 767px) {
-  .hero-layout {
+  .wp-block-spectra-container {
     grid-template-columns: 1fr;
     gap: var(--space-lg);
   }
