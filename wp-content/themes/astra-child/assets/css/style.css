@@ -508,7 +508,7 @@ Homepage — toutes les règles restantes
   padding: 0;
 }
 @media (max-width: 767px) {
-  .wp-block-spectra-container {
+  .wp-block-spectra-container.hero-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-md);
   }
