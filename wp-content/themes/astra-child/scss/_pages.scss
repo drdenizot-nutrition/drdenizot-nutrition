@@ -306,7 +306,7 @@ Homepage — toutes les règles restantes
     &.about-section {
       padding-block: var(--space-xl);
 
-      &.about-media {
+      .about-media {
         aspect-ratio: 4 / 3;
       }
     }

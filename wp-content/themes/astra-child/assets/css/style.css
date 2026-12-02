@@ -709,7 +709,7 @@ Homepage — toutes les règles restantes
   .wp-block-spectra-container.about-section {
     padding-block: var(--space-xl);
   }
-  .wp-block-spectra-container.about-section.about-media {
+  .wp-block-spectra-container.about-section .about-media {
     aspect-ratio: 4/3;
   }
   .wp-block-spectra-container.about-layout {
