@@ -128,19 +128,15 @@ Homepage — toutes les règles restantes
 // QUOTE SECTION -
 // ============================================
 
-.quote-section {
-  padding-block: var(--space-2xl);
-
-  @include mixins.mobile {
-      padding-block: var(--space-xl);
-  }
-}
-
 .wp-block-spectra-container {
   &.quote-section,
   &.quote-layout,
   &.quote-content {
     padding: 0;
+  }
+
+  &.quote-section {
+    padding-block: var(--space-2xl);
   }
 
   &.quote-layout {
@@ -162,11 +158,27 @@ Homepage — toutes les règles restantes
     align-items: flex-start;
     justify-content: center;
     gap: 16px;
+
+    &::before {
+      content: "“";
+      display: block;
+      color: var(--color-accent);
+      font-family: "EB Garamond", Georgia, serif;
+      // font-family: var(--font-heading);
+      font-size: 5rem;
+      font-weight: 700;
+      line-height: 0.6;
+    }
   }
 
   @include mixins.mobile {
+    &.quote-section {
+      padding-block: var(--space-xl);
+    }
+
     &.quote-layout {
       grid-template-columns: minmax(0, 1fr);
+      grid-auto-flow: row;
       gap: 32px;
 
       width: min(
@@ -178,33 +190,26 @@ Homepage — toutes les règles restantes
 }
 
 .quote-media {
+  display: block;
   width: 100%;
-  aspect-ratio: 3 / 4;
+  min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
   margin: 0;
+
+  aspect-ratio: 3 / 4;
 
   img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    max-width:none;
+    object-fit:cover;
+    object-position:center;
   }
 
   @include mixins.mobile {
       aspect-ratio: 16 / 9;
-  }
-}
-
-.quote-content {
-  &::before {
-    content: "“";
-    display: block;
-    color: var(--color-accent);
-    font-family: "EB Garamond", Georgia, serif;
-    font-size: 5rem;
-    font-weight: 700;
-    line-height: 0.6;
   }
 }
 
@@ -231,36 +236,20 @@ Homepage — toutes les règles restantes
   font-size: 0.9rem;
 }
 
-.quote-content {
-  &::before {
-    content: "“";
-    display: block;
-    font-family: var(--font-heading);
-    font-size: 5rem;
-    font-weight: 700;
-    line-height: 0.6;
-    color: var(--color-accent);
-  }
-}
-
 // ============================================
 // ABOUT SECTION
 // ============================================
-
-.about-section {
-  padding-block: var(--space-2xl);
-  background-color: var(--color-surface);
-
-  @include mixins.mobile {
-      padding-block: var(--space-xl);
-  }
-}
 
 .wp-block-spectra-container {
   &.about-section,
   &.about-layout,
   &.about-content {
     padding: 0;
+  }
+
+  &.about-section {
+    padding-block: var(--space-2xl);
+    background-color: var(--color-surface);
   }
 
   &.about-layout {
@@ -285,30 +274,45 @@ Homepage — toutes les règles restantes
   }
 
   @include mixins.mobile {
-    &.quote-layout {
+    &.about-section {
+      padding-block: var(--space-xl);
+    }
+
+    &.about-layout {
       grid-template-columns: minmax(0, 1fr);
+      grid-auto-flow: row;
       gap: 32px;
 
       width: min(
         calc(100% - 2 * var(--site-gutter-mobile)),
         var(--site-container)
       );
+
+      > * {
+        min-width: 0;
+        width: 100%;
+      }
     }
   }
 }
 
 .about-media {
+  display:block;
   width: 100%;
-  aspect-ratio: 4 / 5;
+  min-width:0;
   overflow: hidden;
   border-radius: var(--radius-lg);
   margin: 0;
+
+  aspect-ratio: 4 / 5;
 
   img {
     display: block;
     width: 100%;
     height: 100%;
+    max-width:none;
     object-fit: cover;
+    object-position: center;
   }
 
   @include mixins.mobile {
@@ -332,4 +336,14 @@ Homepage — toutes les règles restantes
 
 .about-description {
   margin: 0;
+  line-height: 1.75;
+
+  strong {
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  em {
+    color: var(--color-primary);
+  }
 }
