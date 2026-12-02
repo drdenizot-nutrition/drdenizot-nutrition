@@ -53,29 +53,31 @@ Homepage — toutes les règles restantes
     padding: 0;
   }
 
-  &.hero-media {
-    display:block;
-    width: 100%;
-    min-width:0;
-    overflow: hidden;
-    border-radius: var(--radius-lg);
-    margin: 0;
+  &.hero-section {
+    .hero-media {
+      display:block;
+      width: 100%;
+      min-width:0;
+      overflow: hidden;
+      border-radius: var(--radius-lg);
+      margin: 0;
 
-    aspect-ratio: 3 / 4;
+      aspect-ratio: 3 / 4;
 
-    figure.wp-block-image {
+      figure.wp-block-image {
+          width: 100%;
+          height: 100%;
+          margin: 0;
+      }
+
+      img {
+        display: block;
         width: 100%;
         height: 100%;
-        margin: 0;
-    }
-
-    img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      max-width:none;
-      object-fit: cover;
-      object-position: center;
+        max-width:none;
+        object-fit: cover;
+        object-position: center;
+      }
     }
   }
 
@@ -258,7 +260,7 @@ Homepage — toutes les règles restantes
     padding-block: var(--space-2xl);
     background-color: var(--color-surface);
 
-    &.about-media {
+    .about-media {
       display:block;
       width: 100%;
       min-width:0;
