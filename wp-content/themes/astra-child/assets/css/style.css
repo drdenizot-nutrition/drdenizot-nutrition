@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
-Version: 1.0.15
+Version: 1.0.16
 
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
@@ -748,4 +748,117 @@ Homepage — toutes les règles restantes
 }
 .about-description em {
   color: var(--color-primary);
+}
+
+.wp-block-spectra-container.reasons-section {
+  padding-block: var(--space-2xl);
+}
+.wp-block-spectra-container.reasons-container {
+  width: min(100% - 2 * var(--site-gutter-desktop), var(--site-container));
+  margin-inline: auto;
+  padding: 0;
+}
+.wp-block-spectra-container.reasons-header {
+  max-width: 760px;
+  margin: 0 auto var(--space-xl);
+  padding: 0;
+  text-align: center;
+  align-items: center;
+  gap: 16px;
+}
+.wp-block-spectra-container.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 0;
+}
+.wp-block-spectra-container.reason-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  background: white;
+  border: 1px solid #e8eaed;
+  border-radius: var(--radius-lg);
+}
+
+.reasons-eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.reasons-title {
+  margin: 0;
+  color: var(--color-primary);
+}
+
+.reasons-intro {
+  margin: 0;
+  max-width: 680px;
+}
+
+.reason-card__image {
+  width: 100%;
+  aspect-ratio: 16/9;
+  margin: 0;
+  overflow: hidden;
+}
+.reason-card__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.wp-block-spectra-container.reason-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+  gap: 12px;
+  padding: 24px;
+}
+
+.reason-card__title {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
+
+.reason-card__description {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.reasons-cta {
+  margin-top: var(--space-xl);
+  text-align: center;
+}
+
+@media (max-width: 1023px) {
+  .wp-block-spectra-container.reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .wp-block-spectra-container.reasons-container {
+    width: min(100% - 2 * var(--site-gutter-mobile), var(--site-container));
+  }
+  .wp-block-spectra-container.reasons-section {
+    padding-block: var(--space-xl);
+  }
+  .wp-block-spectra-container.reasons-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .wp-block-spectra-container.reason-card__content {
+    padding: 20px;
+  }
 }
