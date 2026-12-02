@@ -1,5 +1,7 @@
 @charset "UTF-8";
 /*
+Version: 1.0.13
+
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
 Fichier	Contenu actuel
@@ -572,17 +574,11 @@ Homepage — toutes les règles restantes
   aspect-ratio: 4/3;
 }
 
-.quote-section {
-  padding-block: var(--space-2xl);
-}
-@media (max-width: 767px) {
-  .quote-section {
-    padding-block: var(--space-xl);
-  }
-}
-
 .wp-block-spectra-container.quote-section, .wp-block-spectra-container.quote-layout, .wp-block-spectra-container.quote-content {
   padding: 0;
+}
+.wp-block-spectra-container.quote-section {
+  padding-block: var(--space-2xl);
 }
 .wp-block-spectra-container.quote-layout {
   display: grid;
@@ -599,34 +595,7 @@ Homepage — toutes les règles restantes
   justify-content: center;
   gap: 16px;
 }
-@media (max-width: 767px) {
-  .wp-block-spectra-container.quote-layout {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-    width: min(100% - 2 * var(--site-gutter-mobile), var(--site-container));
-  }
-}
-
-.quote-media {
-  width: 100%;
-  aspect-ratio: 3/4;
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  margin: 0;
-}
-.quote-media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-@media (max-width: 767px) {
-  .quote-media {
-    aspect-ratio: 16/9;
-  }
-}
-
-.quote-content::before {
+.wp-block-spectra-container.quote-content::before {
   content: "“";
   display: block;
   color: var(--color-accent);
@@ -634,6 +603,40 @@ Homepage — toutes les règles restantes
   font-size: 5rem;
   font-weight: 700;
   line-height: 0.6;
+}
+@media (max-width: 767px) {
+  .wp-block-spectra-container.quote-section {
+    padding-block: var(--space-xl);
+  }
+  .wp-block-spectra-container.quote-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    gap: 32px;
+    width: min(100% - 2 * var(--site-gutter-mobile), var(--site-container));
+  }
+}
+
+.quote-media {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  margin: 0;
+  aspect-ratio: 3/4;
+}
+.quote-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .quote-media {
+    aspect-ratio: 16/9;
+  }
 }
 
 .quote-text {
@@ -660,28 +663,12 @@ Homepage — toutes les règles restantes
   font-size: 0.9rem;
 }
 
-.quote-content::before {
-  content: "“";
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 5rem;
-  font-weight: 700;
-  line-height: 0.6;
-  color: var(--color-accent);
-}
-
-.about-section {
-  padding-block: var(--space-2xl);
-  background-color: var(--color-surface);
-}
-@media (max-width: 767px) {
-  .about-section {
-    padding-block: var(--space-xl);
-  }
-}
-
 .wp-block-spectra-container.about-section, .wp-block-spectra-container.about-layout, .wp-block-spectra-container.about-content {
   padding: 0;
+}
+.wp-block-spectra-container.about-section {
+  padding-block: var(--space-2xl);
+  background-color: var(--color-surface);
 }
 .wp-block-spectra-container.about-layout {
   display: grid;
@@ -699,25 +686,37 @@ Homepage — toutes les règles restantes
   gap: 20px;
 }
 @media (max-width: 767px) {
-  .wp-block-spectra-container.quote-layout {
+  .wp-block-spectra-container.about-section {
+    padding-block: var(--space-xl);
+  }
+  .wp-block-spectra-container.about-layout {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
     gap: 32px;
     width: min(100% - 2 * var(--site-gutter-mobile), var(--site-container));
+  }
+  .wp-block-spectra-container.about-layout > * {
+    min-width: 0;
+    width: 100%;
   }
 }
 
 .about-media {
+  display: block;
   width: 100%;
-  aspect-ratio: 4/5;
+  min-width: 0;
   overflow: hidden;
   border-radius: var(--radius-lg);
   margin: 0;
+  aspect-ratio: 4/5;
 }
 .about-media img {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
+  object-position: center;
 }
 @media (max-width: 767px) {
   .about-media {
@@ -741,4 +740,12 @@ Homepage — toutes les règles restantes
 
 .about-description {
   margin: 0;
+  line-height: 1.75;
+}
+.about-description strong {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+.about-description em {
+  color: var(--color-primary);
 }
