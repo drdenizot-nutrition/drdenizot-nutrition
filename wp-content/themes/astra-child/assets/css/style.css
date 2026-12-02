@@ -509,7 +509,7 @@ Homepage — toutes les règles restantes
 .wp-block-spectra-container.hero-content, .wp-block-spectra-container.hero-media {
   padding: 0;
 }
-.wp-block-spectra-container.hero-media {
+.wp-block-spectra-container.hero-section .hero-media {
   display: block;
   width: 100%;
   min-width: 0;
@@ -518,12 +518,12 @@ Homepage — toutes les règles restantes
   margin: 0;
   aspect-ratio: 3/4;
 }
-.wp-block-spectra-container.hero-media figure.wp-block-image {
+.wp-block-spectra-container.hero-section .hero-media figure.wp-block-image {
   width: 100%;
   height: 100%;
   margin: 0;
 }
-.wp-block-spectra-container.hero-media img {
+.wp-block-spectra-container.hero-section .hero-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -673,7 +673,7 @@ Homepage — toutes les règles restantes
   padding-block: var(--space-2xl);
   background-color: var(--color-surface);
 }
-.wp-block-spectra-container.about-section.about-media {
+.wp-block-spectra-container.about-section .about-media {
   display: block;
   width: 100%;
   min-width: 0;
@@ -682,7 +682,7 @@ Homepage — toutes les règles restantes
   margin: 0;
   aspect-ratio: 4/5;
 }
-.wp-block-spectra-container.about-section.about-media img {
+.wp-block-spectra-container.about-section .about-media img {
   display: block;
   width: 100%;
   height: 100%;
