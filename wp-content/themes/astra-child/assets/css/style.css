@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
-Version: 1.0.14
+Version: 1.0.15
 
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
@@ -496,7 +496,7 @@ Homepage — toutes les règles restantes
   }
 }
 
-/* ==============================
+/* ==============================.
    HERO LAYOUT
    ============================== */
 .wp-block-spectra-container.hero-layout {
