@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
-Version: 1.1.0
+Version: 1.1.1
 
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
@@ -860,5 +860,110 @@ Homepage — toutes les règles restantes
   }
   .wp-block-spectra-container.reason-card__content {
     padding: 20px;
+  }
+}
+/* ============================================
+   CTA section
+   ============================================ */
+.wp-block-spectra-container {
+  /* Full-width section */
+}
+.wp-block-spectra-container.cta-section {
+  width: 100%;
+  padding: var(--space-2xl) 0;
+  background-color: var(--color-surface);
+}
+.wp-block-spectra-container {
+  /* Content container */
+}
+.wp-block-spectra-container.cta-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100% - 2 * var(--site-gutter-desktop), 820px);
+  margin-inline: auto;
+  padding: 0;
+  gap: 20px;
+  text-align: center;
+}
+
+/* Eyebrow */
+.cta-eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Main heading */
+.cta-title {
+  max-width: 720px;
+  margin: 0;
+  color: var(--color-primary);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.15;
+}
+
+/* Description */
+.cta-description {
+  max-width: 680px;
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Button */
+.cta-button {
+  margin-top: 8px;
+}
+.cta-button .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 28px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-md);
+  background-color: var(--color-accent);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.cta-button .wp-block-button__link:hover {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+.cta-button .wp-block-button__link:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .wp-block-spectra-container.cta-section {
+    padding-block: var(--space-xl);
+  }
+  .wp-block-spectra-container.cta-container {
+    width: min(100% - 2 * var(--site-gutter-mobile), 820px);
+    gap: 16px;
+  }
+  .cta-title {
+    font-size: 2rem;
+  }
+  .cta-description {
+    font-size: 0.95rem;
+  }
+  .cta-button {
+    margin-top: 4px;
+  }
+  .cta-button .wp-block-button__link {
+    width: 100%;
+    padding: 13px 24px;
   }
 }
