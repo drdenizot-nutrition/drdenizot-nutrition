@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
-Version: 1.2.0
+Version: 1.2.1
 
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
@@ -1174,4 +1174,30 @@ Homepage — toutes les règles restantes
   .page-booking .booking-card__button .wp-block-button__link {
     transition: none;
   }
+}
+.booking-contact {
+  padding-top: 32px;
+  border-top: 1px solid rgba(47, 60, 76, 0.12);
+}
+.booking-contact__title {
+  margin: 0 0 12px;
+  color: var(--color-primary, #2F3C4C);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+.booking-contact__description {
+  margin: 0 0 12px;
+  color: var(--color-text, #566476);
+  line-height: 1.7;
+}
+.booking-contact__link {
+  color: var(--color-primary, #2F3C4C);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent, #FD8549);
+  text-underline-offset: 4px;
+}
+.booking-contact__link:hover {
+  color: var(--color-accent, #FD8549);
 }
