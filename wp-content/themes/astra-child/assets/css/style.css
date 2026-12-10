@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
-Version: 1.1.1
+Version: 1.2.0
 
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
@@ -965,5 +965,213 @@ Homepage — toutes les règles restantes
   .cta-button .wp-block-button__link {
     width: 100%;
     padding: 13px 24px;
+  }
+}
+/* =========================================
+   BOOKING — MAIN WRAPPER
+   ========================================= */
+.page-booking {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+}
+
+/* ==========================================================================
+   Booking page
+   ========================================================================== */
+.page-booking {
+  --booking-card-radius: 16px;
+  --booking-card-padding: 40px;
+  width: 100%;
+}
+.page-booking .booking-section {
+  padding: clamp(64px, 8vw, 104px) var(--site-gutter-desktop, 32px);
+}
+.page-booking .booking-container {
+  width: 100%;
+  max-width: var(--site-container, 1240px);
+  margin-inline: auto;
+}
+.page-booking .booking-header {
+  max-width: 760px;
+  margin: 0 auto 56px;
+  text-align: center;
+  align-items: center;
+}
+.page-booking .booking-eyebrow {
+  margin: 0 0 16px;
+  color: var(--color-accent, #FD8549);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.page-booking .booking-title {
+  margin: 0 0 20px;
+  color: var(--color-primary, #2F3C4C);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(2.5rem, 4vw, 3.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+}
+.page-booking .booking-intro {
+  max-width: 650px;
+  margin: 0;
+  color: var(--color-text, #566476);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+.page-booking .booking-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  align-items: stretch;
+}
+.page-booking .booking-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: var(--booking-card-padding);
+  background: var(--color-surface, #F7F8F9);
+  border: 1px solid rgba(47, 60, 76, 0.08);
+  border-radius: var(--booking-card-radius);
+  box-shadow: 0 8px 28px rgba(47, 60, 76, 0.04);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+.page-booking .booking-card > h2 {
+  margin: 24px 0 16px;
+  color: var(--color-primary, #2F3C4C);
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: clamp(1.75rem, 2.5vw, 2.125rem);
+  font-weight: 500;
+  line-height: 1.2;
+}
+.page-booking .booking-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  color: var(--color-accent, #FD8549);
+  background: rgba(253, 133, 73, 0.1);
+  border-radius: 50%;
+}
+.page-booking .booking-card__icon svg {
+  display: block;
+  width: 26px;
+  height: 26px;
+}
+.page-booking .booking-card__description {
+  margin: 0 0 32px;
+  color: var(--color-text, #566476);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.page-booking .booking-card .wp-block-buttons {
+  width: 100%;
+  margin-top: auto;
+}
+.page-booking .booking-card__button {
+  width: 100%;
+}
+.page-booking .booking-card__button .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 24px;
+  color: #fff;
+  background: var(--color-primary, #2F3C4C);
+  border: 1px solid var(--color-primary, #2F3C4C);
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+.page-booking .booking-card__button .wp-block-button__link:hover {
+  color: #fff;
+  background: var(--color-accent, #FD8549);
+  border-color: var(--color-accent, #FD8549);
+  transform: translateY(-2px);
+}
+.page-booking .booking-card__button .wp-block-button__link:focus-visible {
+  outline: 3px solid var(--color-accent, #FD8549);
+  outline-offset: 3px;
+}
+.page-booking .booking-card--existing {
+  background: #fff;
+  border-color: rgba(253, 133, 73, 0.25);
+}
+.page-booking .booking-card--existing .booking-card__icon {
+  color: var(--color-primary, #2F3C4C);
+  background: rgba(47, 60, 76, 0.07);
+}
+.page-booking .booking-card--existing .booking-card__button .wp-block-button__link {
+  background: var(--color-accent, #FD8549);
+  border-color: var(--color-accent, #FD8549);
+}
+.page-booking .booking-card--existing .booking-card__button .wp-block-button__link:hover {
+  background: var(--color-primary, #2F3C4C);
+  border-color: var(--color-primary, #2F3C4C);
+}
+.page-booking .booking-contact {
+  max-width: 760px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .page-booking {
+    --booking-card-padding: 32px;
+  }
+  .page-booking .booking-options {
+    gap: 24px;
+  }
+}
+@media (max-width: 767px) {
+  .page-booking {
+    --booking-card-padding: 28px;
+  }
+  .page-booking .booking-section {
+    padding: 56px var(--site-gutter-mobile, 20px) 72px;
+  }
+  .page-booking .booking-header {
+    margin-bottom: 36px;
+    text-align: left;
+    align-items: flex-start;
+  }
+  .page-booking .booking-title {
+    font-size: clamp(2.25rem, 9vw, 2.75rem);
+  }
+  .page-booking .booking-intro {
+    font-size: 1rem;
+  }
+  .page-booking .booking-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .page-booking .booking-card {
+    padding: var(--booking-card-padding);
+  }
+  .page-booking .booking-card > h2 {
+    margin-top: 20px;
+    font-size: 1.875rem;
+  }
+  .page-booking .booking-card__description {
+    margin-bottom: 24px;
+  }
+  .page-booking .booking-contact {
+    margin-top: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-booking .booking-card,
+  .page-booking .booking-card__button .wp-block-button__link {
+    transition: none;
   }
 }
