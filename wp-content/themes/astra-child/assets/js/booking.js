@@ -7,9 +7,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
   revealButtons.forEach((button) => {
     button.addEventListener("click", (event) => {
-      event.preventDefault();
-
+        
       const phoneNumber = "+33 (0)3 80 74 38 38";
+
+      if(button.textContent !== phoneNumber){
+          event.preventDefault();
+      }
 
       button.textContent = phoneNumber;
       button.href = "tel:+33380743838";
