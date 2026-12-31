@@ -12,6 +12,26 @@ Sections 4, 5 et 6
 @use 'mixins';
 
 /* =========================================================
+   Header navigation
+   ========================================================= */
+.main-header-menu {
+  .menu-link {
+    color: #FFFFFF;
+    transition: color 0.2s ease-in-out;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-accent);
+    }
+  }
+
+  .current-menu-item > .menu-link,
+  .current-menu-ancestor > .menu-link {
+    color: var(--color-accent);
+  }
+}
+
+/* =========================================================
    4. Buttons
    ========================================================= */
 .button-primary,
