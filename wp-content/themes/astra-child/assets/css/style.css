@@ -1,6 +1,6 @@
 @charset "UTF-8";
 /*
-Version: 1.2.4
+Version: 1.2.6
 
 Répartition de ton CSS actuel
 Voici précisément où je placerais chaque section.
@@ -190,6 +190,21 @@ Sections 4, 5 et 6
 - Feature-card typography
 - Images
 */
+/* =========================================================
+   Header navigation
+   ========================================================= */
+.main-header-menu .menu-link {
+  color: #FFFFFF;
+  transition: color 0.2s ease-in-out;
+}
+.main-header-menu .menu-link:hover, .main-header-menu .menu-link:focus-visible {
+  color: var(--color-accent);
+}
+.main-header-menu .current-menu-item > .menu-link,
+.main-header-menu .current-menu-ancestor > .menu-link {
+  color: var(--color-accent);
+}
+
 /* =========================================================
    4. Buttons
    ========================================================= */
@@ -1058,9 +1073,8 @@ Homepage — toutes les règles restantes
   border-radius: 50%;
 }
 .page-booking .booking-card__icon svg {
-  display: block;
-  width: 26px;
-  height: 26px;
+  width: 36px;
+  height: 36px;
 }
 .page-booking .booking-card__description {
   margin: 0 0 32px;
