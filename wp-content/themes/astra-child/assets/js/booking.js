@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   revealButtons.forEach((button) => {
     button.addEventListener("click", (event) => {
         
-      const phoneNumber = "Appuyer pour appeler le\n+33 (0)3 80 74 38 38";
+      const phoneNumber = "03 80 74 38 38<br>Appuyer pour appeler";
 
       if(button.textContent !== phoneNumber){
           event.preventDefault();
